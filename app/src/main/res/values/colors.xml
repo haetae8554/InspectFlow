@@ -1,0 +1,12 @@
+<resources>
+    <color name="kw_brown">#78222D</color>
+    <color name="kw_brown_dark">#501820</color>
+    <color name="text_primary">#282526</color>
+    <color name="text_secondary">#61595A</color>
+    <color name="rule">#D9D3D2</color>
+    <color name="table_header">#F1EEEC</color>
+    <color name="cell_available">#FFFAF8</color>
+    <color name="cell_linked">#F5E0E1</color>
+    <color name="cell_outline">#B98D90</color>
+    <color name="cell_ripple">#2678222D</color>
+</resources>

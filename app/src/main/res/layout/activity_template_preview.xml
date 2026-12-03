@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <FrameLayout android:id="@+id/import_preview" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:id="@+id/preview_unavailable" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp"
+            android:text="원본 미리보기를 열 수 없습니다. 연결한 항목으로 점검을 시작할 수 있습니다." />
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:orientation="horizontal">
+        <Button android:id="@+id/import_mapping" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="칸 연결 설정" />
+        <Button android:id="@+id/begin_inspection" style="@style/PrimaryButton"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="점검 시작" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">InspectFlow</string>
+    <string name="view_hangul">한글·Word 파일 보기</string>
+    <string name="open_docx">양식 가져오기 (한글·Word)</string>
+    <string name="default_template">기본 양식 추가</string>
+    <string name="history">점검 이력과 알림</string>
+    <string name="your_templates">내 점검 양식</string>
+    <string name="save_draft">임시저장</string>
+    <string name="show_result">결과 확인</string>
+    <string name="edit">입력 수정</string>
+    <string name="complete">점검 완료</string>
+    <string name="export_form">보고서 내보내기</string>
+    <string name="export_pdf">요약 PDF 저장</string>
+    <string name="share_report">저장한 문서 공유</string>
+    <string name="suggest_fields">추천 항목 연결</string>
+    <string name="finish_mapping">설정 완료</string>
+    <string name="mapping_status">빈칸 %1$d개 중 %2$d개 연결됨</string>
+    <string name="mapping_hint">칸을 누르면 연결·해제되고, 길게 누르면 항목 설정이 열립니다. ✓는 연결된 칸입니다.</string>
+    <string name="cell_location">표 %1$d · %2$d행 %3$d열</string>
+    <string name="choose_suggestions">연결할 항목 선택</string>
+    <string name="apply_suggestions">%1$d개 연결</string>
+    <string name="saving_draft">저장 중…</string>
+    <string name="saved_draft">임시저장됨</string>
+    <string name="failed_draft">저장 실패</string>
+    <string name="preview_pdf">저장한 PDF 보기</string>
+    <string name="page_position">%1$d / %2$d쪽</string>
+    <string name="previous_page">이전 쪽</string>
+    <string name="next_page">다음 쪽</string>
+</resources>

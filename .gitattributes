@@ -1,0 +1,10 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.apk binary
+*.docx binary
+*.hwp binary
+*.hwpx binary
+*.pdf binary
+*.mp4 binary

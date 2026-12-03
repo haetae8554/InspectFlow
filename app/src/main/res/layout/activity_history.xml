@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/history_root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:paddingHorizontal="16dp" android:paddingVertical="8dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Spinner android:id="@+id/filter_period" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:contentDescription="기간 필터" />
+        <Spinner android:id="@+id/filter_status" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:contentDescription="작성 상태 필터" />
+    </LinearLayout>
+    <Spinner android:id="@+id/filter_area" android:layout_width="match_parent" android:layout_height="48dp"
+        android:contentDescription="관리구역 필터" />
+    <Spinner android:id="@+id/filter_site" android:layout_width="match_parent" android:layout_height="48dp"
+        android:contentDescription="시설 필터" />
+    <TextView android:id="@+id/history_empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingVertical="16dp" android:text="조건에 맞는 점검이 없습니다." android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/history_list" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" />
+    <TextView android:id="@+id/reminder_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingVertical="6dp" />
+    <Button android:id="@+id/edit_reminder" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="다음 점검 알림 설정" />
+</LinearLayout>

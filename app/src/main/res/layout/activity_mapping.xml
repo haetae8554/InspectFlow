@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="12dp" android:paddingVertical="10dp">
+        <TextView android:id="@+id/mapping_name" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary"
+            android:textSize="18sp" android:textStyle="bold" />
+        <TextView android:id="@+id/mapping_status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingTop="3dp" android:paddingBottom="3dp"
+            android:textColor="@color/text_secondary" android:textSize="13sp" />
+        <LinearLayout android:id="@+id/docx_tables" android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="4dp">
+        <Button android:id="@+id/order_fields" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="입력 순서" android:textSize="13sp" />
+        <Button android:id="@+id/suggest_fields" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:enabled="false" android:text="@string/suggest_fields" />
+        <Button android:id="@+id/finish_mapping" style="@style/PrimaryButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:enabled="false"
+            android:text="@string/finish_mapping" />
+    </LinearLayout>
+</LinearLayout>
