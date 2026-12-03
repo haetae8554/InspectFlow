@@ -21,7 +21,7 @@ import java.util.Set;
 public final class MainActivity extends Screen {
     private static final int PICK_TEMPLATE = 101;
     private static final int PICK_HANGUL = 102;
-    static final String EDIT_FORM="kr.ac.kw.inspectflow.EDIT_FORM";
+    static final String COPY_SCREEN = MainActivity.class.getPackage().getName() + ".CopyForm";
     private static final String[] ASSETS = {"public-fire.docx", "building-electrical.docx", "building-rounds.docx", "weekly-electrical.docx", "oo-substation.docx"};
     private static final String[] NAMES = {"공공청사 소방기구 점검표", "전기시설물 안전점검표", "관리건물 공용부 순회점검표", "전기설비 주간 점검표", "OO관 변전실 점검표"};
     private ItemList list;
@@ -40,8 +40,10 @@ public final class MainActivity extends Screen {
         tabs(findViewById(R.id.home_root));
         if (state == null) {
             acceptReminder(getIntent());
-            if(EDIT_FORM.equals(getIntent().getAction()) && getIntent().getData()!=null
-                    && "content".equals(getIntent().getData().getScheme()))importTemplate(getIntent().getData(),-1);
+            Uri source = getIntent().getData();
+            if (COPY_SCREEN.equals(getComponentName().getClassName()) && source != null && "content".equals(source.getScheme())) {
+                importTemplate(source, -1, true, getIntent().getStringExtra("paper_cell"));
+            }
         }
     }
 
@@ -192,15 +194,20 @@ public final class MainActivity extends Screen {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (result != RESULT_OK || data == null || data.getData() == null) return;
+        if (!AppFiles.externalContent(this, data.getData())) {
+            message("파일 선택기에서 문서를 다시 선택하세요.");
+            return;
+        }
         if (request == PICK_TEMPLATE) importTemplate(data.getData(), -1);
         if (request == PICK_HANGUL) startActivity(new Intent(this, HangulPreviewActivity.class).setData(data.getData()));
     }
 
     private void importTemplate(Uri source, int index) {
+        importTemplate(source, index, false, null);
+    }
+
+    private void importTemplate(Uri source, int index, boolean copy, String firstCell) {
         boolean builtIn = index >= 0;
-        boolean copy=!builtIn && EDIT_FORM.equals(getIntent().getAction());
-        String firstCell=copy?getIntent().getStringExtra("paper_cell"):null;
-        if(copy)getIntent().setAction(null);
         java.util.Map<String,String> seeds=new java.util.HashMap<>();
         java.util.List<InspectionStore.Field> workbookFields=new java.util.ArrayList<>();
         java.util.Map<String,String> workbookTables=new java.util.LinkedHashMap<>();

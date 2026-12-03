@@ -23,6 +23,17 @@ final class AppFiles {
 
     private AppFiles() {}
 
+    static boolean externalContent(Context context, Uri uri) {
+        return uri != null && isExternalProvider(uri.getScheme(), uri.getAuthority(), context.getPackageName() + ".files");
+    }
+
+    static boolean isExternalProvider(String scheme, String authority, String ownProvider) {
+        if (!"content".equals(scheme) || authority == null) return false;
+        // 업무 프로필 URI의 사용자 번호를 제외하고 공급자를 비교한다.
+        String provider = authority.substring(authority.lastIndexOf('@') + 1);
+        return !provider.isEmpty() && !ownProvider.equalsIgnoreCase(provider);
+    }
+
     static File file(Context context, String folder, String name) {
         return new File(new File(context.getFilesDir(), folder), name);
     }

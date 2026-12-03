@@ -17,10 +17,11 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public final class HangulPreviewActivity extends Screen {
+    static final String SAVED_REPORT_SCREEN = HangulPreviewActivity.class.getPackage().getName() + ".SavedReportPreview";
     private record Preview(String filename, HangulPage.Document document, boolean editable) {}
     private boolean editable;
     private void editCopy(String cell){
-        Intent edit=new Intent(this,MainActivity.class).setAction(MainActivity.EDIT_FORM).setData(source)
+        Intent edit=new Intent().setClassName(this, MainActivity.COPY_SCREEN).setData(source)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         if(cell!=null)edit.putExtra("paper_cell",cell);
         startActivity(edit);
@@ -33,7 +34,10 @@ public final class HangulPreviewActivity extends Screen {
         super.onCreate(state);
         setTitle("원본 문서 보기");
         source = getIntent().getData();
-        if (source == null || !"content".equals(source.getScheme())) {
+        boolean savedReport = SAVED_REPORT_SCREEN.equals(getComponentName().getClassName())
+                && source != null && "content".equals(source.getScheme())
+                && (getPackageName() + ".files").equals(source.getAuthority());
+        if (!savedReport && !AppFiles.externalContent(this, source)) {
             message("파일 선택기에서 한글 또는 Word 문서를 선택하세요.");
             finish();
             return;
@@ -107,7 +111,7 @@ public final class HangulPreviewActivity extends Screen {
                     .stream().anyMatch(info -> !getPackageName().equals(info.activityInfo.packageName));
             if (hasOtherApp) {
                 Intent chooser = Intent.createChooser(view, "문서를 열 앱 선택")
-                        .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new ComponentName[]{getComponentName()});
+                        .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new ComponentName[]{new ComponentName(this, HangulPreviewActivity.class)});
                 try { startActivity(chooser); return; }
                 catch (ActivityNotFoundException ignored) { /* Try the next supported file type. */ }
             }

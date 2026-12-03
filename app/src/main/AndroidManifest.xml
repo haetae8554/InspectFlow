@@ -26,6 +26,8 @@
                 <data android:mimeType="application/haansofthwp" />
             </intent-filter>
         </activity>
+        <activity-alias android:name=".SavedReportPreview" android:exported="false"
+            android:targetActivity=".HangulPreviewActivity" />
         <activity android:name=".PdfPreviewActivity" android:label="@string/preview_pdf" android:exported="false" />
         <activity android:name=".InspectionActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".TemplatePreviewActivity" android:exported="false" />
@@ -38,6 +40,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity-alias android:name=".CopyForm" android:exported="false"
+            android:targetActivity=".MainActivity" />
         <receiver android:name=".ReminderReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

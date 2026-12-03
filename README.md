@@ -4,7 +4,9 @@
 
 ## 설치와 시연
 
-Android 8.0 이상에서 [시연용 APK 1.5.1](demo/InspectFlow-1.5.1-debug.apk)를 설치하고 [OO관 변전실 빈 점검표](demo/oo-substation.hwp)를 가져오면 원본 표와 입력 화면을 확인할 수 있습니다. 같은 양식의 [DOCX 파일](app/src/main/assets/oo-substation.docx)도 제공합니다.
+Android 8.0 이상에서 [시연용 APK 1.5.2](demo/InspectFlow-1.5.2.apk)를 설치하고 [OO관 변전실 빈 점검표](demo/oo-substation.hwp)를 가져오면 원본 표와 입력 화면을 확인할 수 있습니다. 같은 양식의 [DOCX 파일](app/src/main/assets/oo-substation.docx)도 제공합니다.
+
+점검 화면 상단의 **남은 측정값**을 누르면 아직 숫자가 필요한 칸이 입력 순서대로 나옵니다. 표 번호와 항목명을 보고 선택하면 숫자 키패드가 열립니다. 저장한 결과 파일은 결과 화면 상단에서 다시 열 수 있습니다.
 
 | 자료 | 내용 |
 | --- | --- |
@@ -40,3 +42,5 @@ Windows에서 명령줄로 빌드하려면 Android SDK 경로와 JDK를 지정�
 ```powershell
 .\gradlew.bat assembleDebug
 ```
+
+시연용 APK는 `gradlew.bat :app:assembleDemo`로 생성합니다. 이 빌드는 디버깅을 끄고 사용하지 않는 코드를 제거합니다. 저장소에 올린 APK는 이전 시연판에서 업데이트할 수 있도록 같은 개발용 인증서로 서명했습니다.

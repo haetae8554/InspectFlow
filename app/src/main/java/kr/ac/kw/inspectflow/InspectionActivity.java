@@ -121,6 +121,7 @@ public final class InspectionActivity extends Screen {
         initialized = true;
         filter = state == null ? initialFilter() : Group.valueOf(state.getString("entry_filter", Group.ALL.name()));
         findViewById(R.id.entry_filter).setOnClickListener(v -> chooseFilter());
+        findViewById(R.id.remaining_readings).setOnClickListener(v -> chooseRemainingReading());
         findViewById(R.id.switch_entry).setOnClickListener(v -> showList(!listMode));
         applyFilter();
         showList(state == null || state.getBoolean("list_mode", true));
@@ -243,6 +244,28 @@ public final class InspectionActivity extends Screen {
             applyFilter();
             findViewById(R.id.inspection_scroll).scrollTo(0, 0);
         }).setNegativeButton("닫기", null).show();
+    }
+
+    private void chooseRemainingReading() {
+        List<InspectionStore.Field> missing = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        for (InspectionStore.Entry entry : fields) {
+            InspectionStore.Field field = entry.field();
+            if (field.kind() != InspectionStore.Kind.NUMBER || field.valid(values.get(field.cell()))) continue;
+            int table = Integer.parseInt(field.cell().substring(0, field.cell().indexOf(':')));
+            String location = getString(R.string.reading_table_number, table + 1);
+            if (table < tableTitles.size() && !tableTitles.get(table).isEmpty()) location += " · " + tableTitles.get(table);
+            missing.add(field);
+            labels.add(label(field) + "\n" + location);
+        }
+        if (missing.isEmpty()) return;
+        new AlertDialog.Builder(this).setTitle(R.string.choose_remaining_reading)
+                .setItems(labels.toArray(new String[0]), (dialog, index) -> {
+                    String key = missing.get(index).cell();
+                    focusCell(key);
+                    View input = controls.get(key);
+                    input.post(() -> getSystemService(InputMethodManager.class).showSoftInput(input, InputMethodManager.SHOW_IMPLICIT));
+                }).setNegativeButton(android.R.string.cancel, null).show();
     }
 
     private void applyFilter() {
@@ -552,6 +575,11 @@ public final class InspectionActivity extends Screen {
         }
         ((TextView) findViewById(R.id.progress_text)).setText("필수 입력 " + (100 * complete / required) + "% · " + complete + "/" + required + (readings==0?"":" · 측정 "+entered+"/"+readings));
         ((ProgressBar) findViewById(R.id.field_progress)).setProgress(100 * complete / required);
+        Button remaining = findViewById(R.id.remaining_readings);
+        remaining.setVisibility(readings == 0 ? View.GONE : View.VISIBLE);
+        remaining.setEnabled(entered < readings);
+        remaining.setText(entered < readings ? getString(R.string.remaining_readings, readings - entered)
+                : getString(R.string.all_readings_entered));
     }
 
     private String value(EditText edit) {
@@ -686,7 +714,8 @@ public final class InspectionActivity extends Screen {
         super.onActivityResult(request, result, data);
         if (request == RESULT && data != null) focus(data.getStringExtra(FOCUS));
         if (request == PICK_PHOTO && result == RESULT_OK && data != null && data.getData() != null) {
-            attach(data.getData(), null);
+            if (AppFiles.externalContent(this, data.getData())) attach(data.getData(), null);
+            else message("사진 선택기에서 이미지를 다시 선택하세요.");
         }
         if (request == CAMERA && cameraName != null) {
             File photo = new File(new File(getCacheDir(), "camera"), cameraName);

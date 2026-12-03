@@ -26,4 +26,8 @@
     <string name="page_position">%1$d / %2$d쪽</string>
     <string name="previous_page">이전 쪽</string>
     <string name="next_page">다음 쪽</string>
+    <string name="remaining_readings">남은 측정값 %1$d개</string>
+    <string name="all_readings_entered">측정값 입력 완료</string>
+    <string name="choose_remaining_reading">입력할 측정값 선택</string>
+    <string name="reading_table_number">표 %1$d</string>
 </resources>

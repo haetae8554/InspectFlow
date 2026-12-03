@@ -72,22 +72,11 @@ public final class ResultActivity extends Screen {
             title(details, "확인이 필요한 항목");
             paragraph(details, String.join(", ", labels));
         }
-        title(details, "점검 항목");
-        for (InspectionStore.Entry entry : entries) {
-            if (entry.field().kind().manual()) paragraph(details, entry.field().name() + "  ·  " + InspectionReport.display(entry));
-        }
-        title(details, "특이사항");
-        paragraph(details, inspection.note().isEmpty() ? "없음" : inspection.note());
-        TemplateFormat format = TemplateFormat.stored(inspection.templateFile());
-        int photoCount = store.photos(inspectionId).size();
-        paragraph(details, "첨부 사진 " + photoCount + "장" +
-                (format != TemplateFormat.DOCX && photoCount > 0 ? " · 첨부 사진은 양식 PDF와 요약 PDF에서 확인할 수 있습니다." : ""));
         List<InspectionStore.Report> reports = availableReports();
         if (!reports.isEmpty()) {
             title(details, "저장한 문서");
             for (InspectionStore.Report report : reports) {
                 String label = formatLabel(report.format());
-                paragraph(details, label + " 저장 완료");
                 if ("pdf".equals(report.format()) || "form_pdf".equals(report.format())) {
                     Button preview = new Button(this);
                     preview.setText(label + " 보기");
@@ -102,6 +91,16 @@ public final class ResultActivity extends Screen {
                 }
             }
         }
+        title(details, "점검 항목");
+        for (InspectionStore.Entry entry : entries) {
+            if (entry.field().kind().manual()) paragraph(details, entry.field().name() + "  ·  " + InspectionReport.display(entry));
+        }
+        title(details, "특이사항");
+        paragraph(details, inspection.note().isEmpty() ? "없음" : inspection.note());
+        int photoCount = store.photos(inspectionId).size();
+        boolean hwpx = TemplateFormat.stored(inspection.templateFile()) == TemplateFormat.HWPX;
+        paragraph(details, "첨부 사진 " + photoCount + "장" +
+                (hwpx && photoCount > 0 ? " · 원본 HWPX의 첨부 사진은 양식 PDF 또는 요약 PDF에서 확인할 수 있습니다." : ""));
         Button edit = findViewById(R.id.edit_result);
         edit.setText(issues.isEmpty() ? "입력 수정" : "필요한 항목으로 이동");
         edit.setOnClickListener(view -> {
@@ -180,7 +179,9 @@ public final class ResultActivity extends Screen {
         super.onActivityResult(request, result, data);
         if (result == RESULT_OK && data != null && data.getData() != null) {
             String format = formatFor(request);
-            if (!format.isEmpty()) export(format, data.getData());
+            if (format.isEmpty()) return;
+            if (AppFiles.externalContent(this, data.getData())) export(format, data.getData());
+            else message("파일 선택기에서 저장할 위치를 다시 선택하세요.");
         }
     }
 
@@ -261,7 +262,7 @@ public final class ResultActivity extends Screen {
     private void openHangul(InspectionStore.Report report) {
         File file = AppFiles.file(this, "reports", report.file());
         Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".files", file, report.name());
-        startActivity(new Intent(this, HangulPreviewActivity.class).setData(uri));
+        startActivity(new Intent().setClassName(this, HangulPreviewActivity.SAVED_REPORT_SCREEN).setData(uri));
     }
 
     private static String reportName(String extension, InspectionStore.Inspection inspection) {
